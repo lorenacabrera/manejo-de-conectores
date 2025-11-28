@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mysql:8.0.35-debian
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: dam
+      MYSQL_DATABASE: dam
+      MYSQL_USER: dam
+      MYSQL_PASSWORD: dam
+    volumes:
+      - aed-game-data:/var/lib/mysql
+      - ./db:/docker-entrypoint-initdb.d
+
+  adminer:
+    image: adminer:latest
+    depends_on:
+      - db
+    restart: always
+    ports:
+      - "8081:8080"
+
+volumes:
+  aed-game-data:
+    external: true
